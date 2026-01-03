@@ -1,0 +1,52 @@
+{
+  "name": "@animated-form/core",
+  "version": "1.0.0",
+  "description": "Creative, embeddable animated HTML form system with 3D animations and interactive Rive avatars",
+  "main": "dist/index.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && tsc --emitDeclarationOnly",
+    "preview": "vite preview",
+    "lint": "eslint src --ext .ts,.tsx,.js,.jsx",
+    "format": "prettier --write 'src/**/*.{ts,tsx,js,jsx,css}'",
+    "type-check": "tsc --noEmit"
+  },
+  "keywords": [
+    "form",
+    "animation",
+    "3d",
+    "rive",
+    "avatar",
+    "interactive",
+    "embeddable",
+    "react"
+  ],
+  "author": "D.Care Team",
+  "license": "MIT",
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@rive-app/react-canvas": "^4.5.3",
+    "framer-motion": "^10.16.16"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "@vitejs/plugin-react": "^4.2.1",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.10",
+    "eslint": "^8.56.0",
+    "prettier": "^3.1.1"
+  },
+  "peerDependencies": {
+    "react": ">=16.8.0",
+    "react-dom": ">=16.8.0"
+  }
+}

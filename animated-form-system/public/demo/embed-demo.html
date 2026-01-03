@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Form - Embed Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+        }
+
+        .demo-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .demo-section h2 {
+            font-size: 1.75rem;
+            margin-bottom: 20px;
+            color: #1f2937;
+        }
+
+        .demo-section p {
+            color: #6b7280;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .info-box {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+
+        .info-box h3 {
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+
+        .info-box code {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+            padding: 20px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .demo-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎭 Animated Form System</h1>
+            <p class="subtitle">Embeddable Demo - Vanilla JavaScript</p>
+        </header>
+
+        <div class="demo-section">
+            <h2>📧 Contact Form Example</h2>
+            <p>
+                This form is embedded using vanilla JavaScript - no React knowledge required!
+                The avatar reacts to your input and provides visual feedback throughout the form interaction.
+            </p>
+
+            <div class="form-container">
+                <!-- Form will be mounted here -->
+                <div id="contact-form"></div>
+            </div>
+
+            <div class="info-box">
+                <h3>Try These Interactions:</h3>
+                <ul style="color: #475569; line-height: 1.8; margin-left: 20px;">
+                    <li>👀 Watch the avatar follow your focus</li>
+                    <li>✍️ Type in a field and see the avatar react</li>
+                    <li>🙈 Focus on the password field for a surprise</li>
+                    <li>⚠️ Leave a required field empty and blur to see error states</li>
+                    <li>🎉 Submit the form successfully to see the celebration</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>🔐 Login Form Example</h2>
+            <p>
+                A simple login form demonstrating password field interactions.
+                Notice how the avatar covers its eyes when you focus on the password field!
+            </p>
+
+            <div class="form-container">
+                <div id="login-form"></div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>💻 How to Embed</h2>
+            <p>Copy and paste this code into your HTML file:</p>
+            
+            <pre style="background: #1e293b; color: #e2e8f0; padding: 20px; border-radius: 12px; overflow-x: auto; font-size: 14px; line-height: 1.6;"><code>&lt;!-- Load React --&gt;
+&lt;script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"&gt;&lt;/script&gt;
+&lt;script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"&gt;&lt;/script&gt;
+
+&lt;!-- Load Animated Form --&gt;
+&lt;script src="/path/to/animated-form.umd.js"&gt;&lt;/script&gt;
+
+&lt;!-- Mount Form --&gt;
+&lt;div id="my-form"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+  AnimatedForm.render('#my-form', {
+    fields: [
+      { name: 'email', label: 'Email', type: 'email', required: true },
+      { name: 'message', label: 'Message', type: 'textarea', required: true }
+    ],
+    initialValues: { email: '', message: '' },
+    validationRules: {
+      email: [
+        { type: 'required', message: 'Email is required' },
+        { type: 'email', message: 'Invalid email' }
+      ]
+    },
+    onSubmit: async function(values) {
+      console.log('Form submitted:', values);
+    },
+    title: 'Contact Us'
+  });
+&lt;/script&gt;</code></pre>
+        </div>
+
+        <footer>
+            <p>Built with React, Framer Motion & Rive</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">
+                Part of the D.Care Project
+            </p>
+        </footer>
+    </div>
+
+    <!-- Load React -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+    <!-- Note: In production, load the built UMD bundle here -->
+    <!-- <script src="/dist/animated-form.umd.js"></script> -->
+
+    <!-- For demo purposes, we'll simulate the API -->
+    <script>
+        // This would be your AnimatedForm.render() call
+        // For this static demo, you would need to build the project first
+        // and include the UMD bundle
+
+        console.log('📝 Animated Form Embed Demo');
+        console.log('To use this demo:');
+        console.log('1. Run: npm run build');
+        console.log('2. Include the built UMD file from dist/');
+        console.log('3. Call AnimatedForm.render() as shown in the code example above');
+
+        // Placeholder content
+        document.getElementById('contact-form').innerHTML = `
+            <div style="padding: 60px 20px; text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 24px; color: white;">
+                <div style="font-size: 4rem; margin-bottom: 20px;">🚀</div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 10px;">Build to See the Magic!</h3>
+                <p style="opacity: 0.9; margin-bottom: 20px;">Run <code style="background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 6px; font-family: monospace;">npm run build</code> to generate the embeddable form.</p>
+                <p style="opacity: 0.8; font-size: 0.9rem;">Once built, this will show the fully interactive animated form.</p>
+            </div>
+        `;
+
+        document.getElementById('login-form').innerHTML = `
+            <div style="padding: 60px 20px; text-align: center; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 24px; color: white;">
+                <div style="font-size: 4rem; margin-bottom: 20px;">🔐</div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 10px;">Login Form Coming Soon</h3>
+                <p style="opacity: 0.9;">Complete the build process to see this form in action!</p>
+            </div>
+        `;
+    </script>
+</body>
+</html>

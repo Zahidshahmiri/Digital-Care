@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Form - State Visualization Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .form-section {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .state-panel {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 20px;
+        }
+
+        .state-panel h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #1f2937;
+        }
+
+        .state-section {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .state-section:last-child {
+            border-bottom: none;
+        }
+
+        .state-section h3 {
+            font-size: 1rem;
+            color: #6b7280;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .state-value {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 15px;
+            background: #f9fafb;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .state-label {
+            color: #4b5563;
+            font-weight: 600;
+        }
+
+        .state-content {
+            color: #1f2937;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-idle { background: #e5e7eb; color: #6b7280; }
+        .badge-watching { background: #dbeafe; color: #1e40af; }
+        .badge-typing { background: #fef3c7; color: #92400e; }
+        .badge-password { background: #fce7f3; color: #9f1239; }
+        .badge-success { background: #d1fae5; color: #065f46; }
+        .badge-error { background: #fee2e2; color: #991b1b; }
+        .badge-loading { background: #e0e7ff; color: #3730a3; }
+
+        .avatar-states {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .avatar-state-card {
+            padding: 15px;
+            background: #f9fafb;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .avatar-state-card:hover {
+            background: #f3f4f6;
+        }
+
+        .avatar-state-card.active {
+            background: #eff6ff;
+            border-color: #3b82f6;
+        }
+
+        .avatar-state-card .emoji {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .avatar-state-card .name {
+            font-size: 0.75rem;
+            color: #6b7280;
+            font-weight: 600;
+        }
+
+        .instructions {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .instructions h3 {
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            color: #1f2937;
+            line-height: 1.8;
+            margin-left: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .state-panel {
+                position: static;
+            }
+        }
+
+        @media (max-width: 640px) {
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            .avatar-states {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎭 Avatar State Visualization</h1>
+            <p>Watch how the avatar reacts to your form interactions</p>
+        </header>
+
+        <div class="grid">
+            <div class="form-section">
+                <div class="instructions">
+                    <h3>🎯 Try These Interactions</h3>
+                    <ul>
+                        <li><strong>Click any field</strong> → Avatar enters "watching" state</li>
+                        <li><strong>Start typing</strong> → Avatar shows "typing" reaction</li>
+                        <li><strong>Focus password field</strong> → Avatar covers eyes 🙈</li>
+                        <li><strong>Leave field empty & blur</strong> → See validation error</li>
+                        <li><strong>Submit form</strong> → Celebration animation! 🎉</li>
+                    </ul>
+                </div>
+
+                <div id="animated-form"></div>
+            </div>
+
+            <div class="state-panel">
+                <h2>📊 Form State Monitor</h2>
+
+                <div class="state-section">
+                    <h3>Avatar State</h3>
+                    <div id="avatar-state-display">
+                        <span class="badge badge-idle">IDLE</span>
+                    </div>
+                </div>
+
+                <div class="state-section">
+                    <h3>Form Status</h3>
+                    <div id="form-status-display">
+                        <span class="badge badge-idle">IDLE</span>
+                    </div>
+                </div>
+
+                <div class="state-section">
+                    <h3>Current Focus</h3>
+                    <div class="state-value">
+                        <span class="state-label">Field:</span>
+                        <span class="state-content" id="focused-field">None</span>
+                    </div>
+                </div>
+
+                <div class="state-section">
+                    <h3>Field States</h3>
+                    <div id="field-states">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <div class="state-section">
+                    <h3>All Avatar States</h3>
+                    <div class="avatar-states">
+                        <div class="avatar-state-card active" data-state="idle">
+                            <div class="emoji">😊</div>
+                            <div class="name">Idle</div>
+                        </div>
+                        <div class="avatar-state-card" data-state="watching">
+                            <div class="emoji">👀</div>
+                            <div class="name">Watching</div>
+                        </div>
+                        <div class="avatar-state-card" data-state="typing">
+                            <div class="emoji">✍️</div>
+                            <div class="name">Typing</div>
+                        </div>
+                        <div class="avatar-state-card" data-state="password_mode">
+                            <div class="emoji">🙈</div>
+                            <div class="name">Password</div>
+                        </div>
+                        <div class="avatar-state-card" data-state="success">
+                            <div class="emoji">🎉</div>
+                            <div class="name">Success</div>
+                        </div>
+                        <div class="avatar-state-card" data-state="error">
+                            <div class="emoji">😢</div>
+                            <div class="name">Error</div>
+                        </div>
+                        <div class="avatar-state-card" data-state="loading">
+                            <div class="emoji">⏳</div>
+                            <div class="name">Loading</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State visualization
+        let currentState = {
+            avatarState: 'idle',
+            formStatus: 'idle',
+            focusedField: null,
+            fields: {}
+        };
+
+        function updateStateDisplay() {
+            // Avatar state badge
+            const avatarBadge = document.getElementById('avatar-state-display');
+            avatarBadge.innerHTML = `<span class="badge badge-${currentState.avatarState}">${currentState.avatarState.toUpperCase().replace('_', ' ')}</span>`;
+
+            // Form status badge
+            const statusBadge = document.getElementById('form-status-display');
+            statusBadge.innerHTML = `<span class="badge badge-${currentState.formStatus}">${currentState.formStatus.toUpperCase()}</span>`;
+
+            // Focused field
+            document.getElementById('focused-field').textContent = currentState.focusedField || 'None';
+
+            // Field states
+            const fieldStatesContainer = document.getElementById('field-states');
+            fieldStatesContainer.innerHTML = Object.keys(currentState.fields).map(fieldName => {
+                const field = currentState.fields[fieldName];
+                return `
+                    <div class="state-value">
+                        <span class="state-label">${fieldName}:</span>
+                        <span class="state-content">
+                            ${field.touched ? '✓ Touched' : '○ Untouched'}
+                            ${field.error ? ' ⚠️ Error' : ''}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+
+            // Highlight active avatar state
+            document.querySelectorAll('.avatar-state-card').forEach(card => {
+                card.classList.toggle('active', card.dataset.state === currentState.avatarState);
+            });
+        }
+
+        // Simulate form state changes
+        function simulateStateChange(state, value) {
+            currentState[state] = value;
+            updateStateDisplay();
+        }
+
+        // Initialize
+        updateStateDisplay();
+
+        // Note: This is a visual demo
+        // In production, load the actual AnimatedForm component
+        document.getElementById('animated-form').innerHTML = `
+            <div style="padding: 60px 20px; text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 24px; color: white;">
+                <div style="font-size: 4rem; margin-bottom: 20px;">🚀</div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 10px;">Build to See Live State Tracking!</h3>
+                <p style="opacity: 0.9; margin-bottom: 20px;">
+                    Run <code style="background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 6px; font-family: monospace;">npm run build</code>
+                </p>
+                <p style="opacity: 0.8; font-size: 0.9rem;">
+                    The state panel will show real-time updates as you interact with the form.
+                </p>
+            </div>
+        `;
+
+        // Demo state changes
+        setTimeout(() => {
+            simulateStateChange('avatarState', 'watching');
+            simulateStateChange('focusedField', 'email');
+        }, 2000);
+
+        setTimeout(() => {
+            simulateStateChange('avatarState', 'typing');
+            currentState.fields['email'] = { touched: true, error: false };
+            updateStateDisplay();
+        }, 4000);
+
+        setTimeout(() => {
+            simulateStateChange('avatarState', 'idle');
+            simulateStateChange('focusedField', null);
+        }, 6000);
+    </script>
+</body>
+</html>

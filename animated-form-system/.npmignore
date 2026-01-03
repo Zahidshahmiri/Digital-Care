@@ -1,0 +1,31 @@
+# Don't publish these to npm
+src/
+public/
+examples/
+docs/
+node_modules/
+.vscode/
+.idea/
+
+# Config files
+vite.config.ts
+tsconfig.json
+tsconfig.node.json
+.eslintrc.json
+.prettierrc
+.gitignore
+
+# Documentation (keep README.md)
+QUICKSTART.md
+PROJECT-OVERVIEW.md
+CHANGELOG.md
+
+# Test files
+*.test.ts
+*.test.tsx
+*.spec.ts
+*.spec.tsx
+
+# Build artifacts
+*.log
+*.tsbuildinfo
