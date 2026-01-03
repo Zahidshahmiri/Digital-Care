@@ -1,0 +1,60 @@
+# D.Care Hospital Management System - Git Ignore
+
+# Node modules (for animated-form-system)
+node_modules/
+animated-form-system/node_modules/
+animated-form-system/dist/
+
+# Build outputs
+animated-form-system/dist/
+animated-form-system/build/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Editor directories
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# PHP cache
+*.cache
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# TypeScript
+*.tsbuildinfo
+
+# Database credentials (if stored in files)
+# config/database.php  # Uncomment if needed
+
+# Uploaded files (adjust paths as needed)
+# uploads/*
+# !uploads/.gitkeep
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Rive animation files (large binary files - download separately)
+animated-form-system/public/rive-files/*.riv
